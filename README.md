@@ -7,6 +7,7 @@ Skill de IA en español orientada a principiantes de Linux y estudiantes de ASIR
 ## Qué aporta
 
 - **Explicación explícita de comandos:** sintaxis, argumentos, opciones, significado y resultado esperado, incluso si ya se han estudiado.
+- **Predicción e interpretación sin terminal:** anticipar el efecto de un comando y razonar sobre salidas simuladas antes de comprobarlo en un laboratorio.
 - **Práctica guiada:** una operación o concepto cada vez, comprobando resultados antes de avanzar.
 - **Técnica de arrastre:** recuperación activa y repaso acumulativo al inicio, durante y al cierre de cada sesión.
 - **Correcciones razonadas:** distingue errores de sintaxis, concepto y resultados no verificados.
@@ -31,17 +32,18 @@ No requiere instalar software del repositorio. Recomendamos una máquina virtual
 | --- | --- |
 | [SKILL.md](SKILL.md) | Instrucciones y metodología del tutor |
 | [examples/primera-clase.md](examples/primera-clase.md) | Ejemplo ilustrativo de clase para principiantes |
+| [examples/sin-terminal.md](examples/sin-terminal.md) | Predicción e interpretación con soluciones |
 | [LICENSE](LICENSE) | Licencia MIT |
 
 ## Estado y límites
 
-Versión inicial pública del método de aprendizaje. No es un curso oficial de ASIR ni sustituye la documentación del sistema. El comportamiento depende del asistente y de las herramientas disponibles; el tutor debe verificar los resultados y no inventar ejecuciones ni enlaces.
+Versión 1.1 del método de aprendizaje: incorpora ejercicios explícitos de predicción e interpretación sin terminal a partir de sugerencias de la comunidad. No es un curso oficial de ASIR ni sustituye la documentación del sistema. El comportamiento depende del asistente y de las herramientas disponibles; el tutor debe verificar los resultados y no inventar ejecuciones ni enlaces.
 
 Posibles mejoras: plantillas de seguimiento, itinerario modular, ejemplos adicionales y pruebas de calidad de las respuestas.
 
 ## English summary
 
-NAVI Linux Learning is a Spanish-language AI tutoring skill for Linux beginners and system administration students. It emphasizes explaining every command, guided hands-on practice, cumulative active recall, error analysis, and assessment based only on previously taught content.
+NAVI Linux Learning is a Spanish-language AI tutoring skill for Linux beginners and system administration students. It emphasizes explaining every command, guided hands-on practice, prediction and output interpretation without a terminal, cumulative active recall, error analysis, and assessment based only on previously taught content.
 
 To use it, load [SKILL.md](SKILL.md) into a compatible AI assistant or attach its contents as tutoring instructions. Tell the assistant your Linux distribution, skill level and learning goal. The skill is written in Spanish; you can ask for instruction in another language. It is not an official curriculum or a standalone application.
 
