@@ -33,13 +33,14 @@ No requiere instalar software del repositorio. Recomendamos una máquina virtual
 | [SKILL.md](SKILL.md) | Instrucciones y metodología del tutor |
 | [examples/primera-clase.md](examples/primera-clase.md) | Ejemplo ilustrativo de clase para principiantes |
 | [examples/sin-terminal.md](examples/sin-terminal.md) | Predicción e interpretación con soluciones |
+| [docs/validacion.md](docs/validacion.md) | Seis pruebas de comportamiento y plantilla de feedback |
 | [LICENSE](LICENSE) | Licencia MIT |
 
 ## Estado y límites
 
-Versión 1.1 del método de aprendizaje: incorpora ejercicios explícitos de predicción e interpretación sin terminal a partir de sugerencias de la comunidad. No es un curso oficial de ASIR ni sustituye la documentación del sistema. El comportamiento depende del asistente y de las herramientas disponibles; el tutor debe verificar los resultados y no inventar ejecuciones ni enlaces.
+Versión 1.2 del método de aprendizaje: refuerza la predicción antes de ejecutar, aclara los enunciados sobre rutas y archivos e incorpora un kit de validación abierto a la comunidad. Conserva los ejercicios de predicción e interpretación de la v1.1 incorporados a partir de sugerencias de la comunidad. No es un curso oficial de ASIR ni sustituye la documentación del sistema. El comportamiento depende del asistente y de las herramientas disponibles; el tutor debe verificar los resultados y no inventar ejecuciones ni enlaces.
 
-Posibles mejoras: plantillas de seguimiento, itinerario modular, ejemplos adicionales y pruebas de calidad de las respuestas.
+Puedes colaborar con las [pruebas de calidad](docs/validacion.md). Las pruebas conversacionales siguen pendientes de resultados de usuarios reales; no se presupone que cualquier asistente cumpla las instrucciones. Posibles mejoras: plantillas de seguimiento, itinerario modular y ejemplos adicionales.
 
 ## English summary
 

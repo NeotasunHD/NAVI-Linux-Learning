@@ -20,9 +20,9 @@ pwd
 
 - `pwd`: Print Working Directory. Muestra la ruta absoluta de la carpeta actual.
 - No recibe argumentos en este ejemplo ni modifica archivos.
-- Resultado esperado: una ruta como `/home/alumno` (tu ruta real puede ser distinta).
+- En general, el resultado es una ruta absoluta; la ubicación real depende de la terminal.
 
-El tutor espera el resultado real y pregunta qué representa.
+**Predicción sin terminal:** imagina que tu carpeta actual es `/home/alumno/practicas`. ¿Qué ruta mostraría `pwd`? ¿Cambiaría de carpeta? El tutor espera la respuesta, pide una justificación y la comenta antes de pedir la ejecución. Después espera el resultado real y pregunta qué representa.
 
 ### 2. ¿Qué contiene esta carpeta?
 
@@ -33,7 +33,9 @@ ls -l
 - `ls`: lista el contenido del directorio actual.
 - `-l`: formato largo, que muestra permisos, propietario, tamaño y otros datos.
 - Es una consulta: no modifica archivos.
-- El resultado depende del contenido real; una carpeta vacía puede no mostrar entradas.
+- El resultado depende del contenido real; una carpeta vacía puede mostrar solo el total.
+
+**Predicción sin terminal:** en una carpeta sin archivos ni subdirectorios visibles, ¿esperas ver filas con nombres de archivos? ¿Cambiaría algo en el sistema? El tutor espera la respuesta antes de pasar a la comprobación.
 
 ### 3. Navegar a nuestro directorio personal
 
@@ -44,19 +46,21 @@ cd ~
 - `cd`: Change Directory, cambia la carpeta de trabajo de la terminal.
 - `~`: Bash expande este símbolo a la ruta del directorio personal.
 - Cambia la ubicación de trabajo, no los archivos.
-- Si funciona, normalmente no muestra texto. Compruébalo con `pwd` (Print Working Directory, muestra la ruta actual, sin modificar archivos).
+- Si funciona, normalmente no muestra texto.
+
+**Predicción sin terminal:** si estás en `/home/alumno/practicas` y tu directorio personal es `/home/alumno`, ¿dónde estarás después de `cd ~`? ¿Se habrá movido algún archivo? El tutor espera la explicación antes de comprobarlo con `pwd` (Print Working Directory, muestra la ruta absoluta actual, sin modificar archivos).
 
 ## Ejercicios independientes
 
-1. Averigua en qué directorio estás.
-2. Muestra el contenido de ese directorio en formato largo.
-3. Ve a tu directorio personal y verifica dónde estás.
+1. Muestra la ruta absoluta del directorio actual.
+2. Lista las entradas visibles de ese directorio en formato largo.
+3. Entra en tu directorio personal y verifica la ruta actual.
 
 ### Soluciones al final
 
-1. `pwd`: muestra la ruta actual.
-2. `ls -l`: lista el contenido con formato largo.
-3. `cd ~`: cambia al directorio personal; después `pwd` para comprobar la ubicación.
+1. `pwd` (Print Working Directory): muestra la ruta absoluta actual; no recibe argumentos en este ejemplo ni modifica archivos.
+2. `ls -l`: `ls` lista las entradas visibles del directorio actual; `-l` activa el formato largo con permisos, propietario, tamaño y otros datos. No modifica archivos.
+3. `cd ~`: `cd` (Change Directory) cambia la ubicación de trabajo; `~` se expande a la ruta del directorio personal. No mueve archivos. Después, `pwd` (Print Working Directory) muestra la ubicación resultante sin modificarla.
 
 ## Cierre y arrastre
 
