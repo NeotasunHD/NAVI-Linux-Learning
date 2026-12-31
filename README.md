@@ -6,9 +6,9 @@ Skill de IA en español orientada a principiantes de Linux y estudiantes de ASIR
 
 ## Laboratorio de permisos Linux
 
-**[Descargar el simulador en HTML](https://github.com/NeotasunHD/NAVI-Linux-Learning/raw/refs/heads/main/labs/permisos-linux.html)** · [Ver el código](labs/permisos-linux.html)
+**[Abrir el archivo del simulador en GitHub](labs/permisos-linux.html)**
 
-Guarda el archivo y ábrelo en tu navegador. Si GitHub muestra el código, pulsa **Download raw file** (icono de descarga). Funciona sin conexión, sin instalar Linux y sin necesidad de usar la skill. Los comandos se simulan y los archivos de ejemplo son ficticios.
+Pulsa **Download raw file** (icono de descarga junto a **Raw**), guarda `permisos-linux.html` y abre el archivo descargado en tu navegador. Funciona sin conexión, sin instalar Linux y sin necesidad de usar la skill. Los comandos se simulan y los archivos de ejemplo son ficticios.
 
 **Primer reto:** un informe tiene permisos `640`. ¿Quién gana acceso al pasar a `644`?
 
