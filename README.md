@@ -1,5 +1,7 @@
 # NAVI Linux Learning
 
+**Español** | [English edition](en/README.md)
+
 Aprende Linux desde cero con una [skill de tutoría en español](SKILL.md) y laboratorios que puedes usar por tu cuenta. Pensado para principiantes y estudiantes de ASIR (Administración de Sistemas Informáticos en Red).
 
 ## Últimas novedades
@@ -75,11 +77,9 @@ El proyecto está en la **v1.3** y la metodología del tutor sigue en la **v1.2*
 
 Puedes colaborar con las [pruebas de calidad](docs/validacion.md). Las pruebas conversacionales siguen pendientes de resultados de usuarios reales; no se presupone que cualquier asistente cumpla las instrucciones. Posibles mejoras: plantillas de seguimiento, itinerario modular y ejemplos adicionales.
 
-## English summary
+## English edition
 
-NAVI Linux Learning v1.3 includes an [offline Linux permissions lab](labs/permisos-linux.html) with eight challenges and a Spanish-language AI tutoring skill for Linux beginners and system administration students. It emphasizes explaining every command, guided hands-on practice, prediction and output interpretation without a terminal, cumulative active recall, error analysis, and assessment based only on previously taught content.
-
-To use it, load [SKILL.md](SKILL.md) into a compatible AI assistant or attach its contents as tutoring instructions. Tell the assistant your Linux distribution, skill level and learning goal. The skill is written in Spanish; you can ask for instruction in another language. The lab works independently of the AI tutor.
+The English edition includes the [AI tutoring skill](en/SKILL.md), [permissions lab](en/labs/permissions-linux.html), lesson examples and validation kit. [Read the English documentation](en/README.md).
 
 ## Licencia y contribuciones
 
