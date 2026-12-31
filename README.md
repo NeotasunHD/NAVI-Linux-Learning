@@ -4,6 +4,20 @@
 
 Skill de IA en español orientada a principiantes de Linux y estudiantes de ASIR (Administración de Sistemas Informáticos en Red). Nace de una necesidad real de aprendizaje: no basta con copiar comandos ni aprobar un test; hay que comprender qué sucede en el sistema y ser capaz de repetirlo.
 
+## Laboratorio de permisos Linux
+
+**[Descargar el simulador en HTML](https://github.com/NeotasunHD/NAVI-Linux-Learning/raw/refs/heads/main/labs/permisos-linux.html)** · [Ver el código](labs/permisos-linux.html)
+
+Guarda el archivo y ábrelo en tu navegador. Si GitHub muestra el código, pulsa **Download raw file** (icono de descarga). Funciona sin conexión, sin instalar Linux y sin necesidad de usar la skill. Los comandos se simulan y los archivos de ejemplo son ficticios.
+
+**Primer reto:** un informe tiene permisos `640`. ¿Quién gana acceso al pasar a `644`?
+
+1. En **Ver permisos de**, elige **Otros** y comprueba si pueden leer el informe.
+2. En **chmod simbólico**, deja seleccionado `o+r` y pulsa **Simular cambio**. Compara el resultado con tu predicción.
+3. Cambia de **Archivo** a **Carpeta** para ver qué significa `x` en cada caso. Después prueba los **8 retos** con explicaciones o consulta la **Chuleta**.
+
+El simulador cubre los permisos básicos de propietario, grupo y otros. El acceso efectivo también puede depender de los permisos de las carpetas de la ruta, de las listas de control de acceso (ACL) y de otras restricciones del sistema.
+
 ## Qué aporta
 
 - **Explicación explícita de comandos:** sintaxis, argumentos, opciones, significado y resultado esperado, incluso si ya se han estudiado.
