@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<meta name="color-scheme" content="light">
+<title>NAVI · Linux Permissions Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102d26;--stroke:#dbe1da;--leaf:#006345;--lime:#96ffac;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+body{margin:0;background:#f6f6ef;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1140px,93%);margin:auto}
+header,.brand,.titleline,.controls,.challengeTop,.cap,.symbolicBtns,.modeInput,.presets,.heroMode,.nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.titleline,.challengeTop,.cap,.heroMode{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid #cdd7cf;font-size:14px}
+.brand b{font:900 23px system-ui;letter-spacing:-1px}
+.brand i{font:bold 20px var(--mono);background:var(--ink);color:var(--lime);padding:7px;border-radius:10px}
+.badge,.mini,.eyebrow,.stats{font:700 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--leaf)}
+.eyebrow{margin-top:32px}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.06em;line-height:1.13;margin:6px 0 10px}
+h1 span{color:var(--leaf)}h2{font-size:22px;letter-spacing:-.035em;line-height:1.2}
+.intro,.note,.legend,.footer,.refGrid p{color:#486058}
+.nav{margin:18px 0 22px;border-bottom:1px solid #cdd7cf;gap:16px}
+button,input,select{font:600 15px system-ui;color:inherit;background:white;border:1px solid #bccbc2;border-radius:10px;min-height:44px;padding:9px 14px;max-width:100%;transition:background .16s,box-shadow .16s,transform .16s}
+button,select{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+button:enabled:hover{box-shadow:0 0 0 2px #219464;transform:translateY(-1px)}
+button:enabled:active{transform:translateY(1px)}:focus-visible{outline:3px solid #335dcc;outline-offset:3px}
+button[aria-pressed=true],.primary,#next-question{background:var(--leaf);border-color:var(--leaf);color:white}
+.nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:#486058;padding:12px 8px}
+.nav button[aria-pressed=true]{color:var(--leaf);border-color:currentColor}
+.split,#guide{display:grid;grid-template-columns:1.42fr 1fr;gap:20px;align-items:start}
+.card{min-width:0;background:#fff;border:1px solid var(--stroke);border-radius:22px;padding:clamp(16px,2.2vw,30px);box-shadow:0 5px 16px #163a2806}
+.note,.legend,.footer{font-size:14px;margin:12px 0}.legend,.footer{font-size:13px}
+.heroMode{background:radial-gradient(circle at 85% 140%,#166146,transparent 58%),#0c2b24;color:white;border-radius:16px;padding:20px 24px;margin:20px 0;gap:14px}
+.heroMode .mini{color:#b6dccb}.number{font:700 clamp(46px,6vw,78px)/1 var(--mono);letter-spacing:-.05em;color:var(--lime);margin-top:6px}
+.symbol{font:600 clamp(21px,2.3vw,32px)/1.4 var(--mono);letter-spacing:.04em}
+#target{color:#b6dccb;font:14px var(--mono)}
+.roleBox{display:grid;grid-template-columns:1.05fr 2fr 1fr;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--stroke)}
+.roleBox strong{font-size:14px}.sum{grid-column:3;grid-row:1;text-align:right;font:700 16px var(--mono);color:var(--leaf)}
+.bits{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;grid-column:2;grid-row:1}
+.bits button{font:700 20px var(--mono);background:#f4f6f3;color:#52655e;padding:10px 0;border-color:#dbe1da}
+.bits small{font-size:12px;margin-left:6px}
+.bits button[aria-pressed=true]{background:#aff8c2;border-color:#47aa71;color:#053f29}
+.bits button:before{content:"–";margin-right:5px;font-size:13px}.bits button[aria-pressed=true]:before{content:"✓"}
+.modeInput{align-items:flex-end;margin-top:22px}.modeInput div{flex:1}
+label{display:block;font-weight:650;font-size:13px;margin:0 0 6px}
+input,select{width:100%;min-width:0}input{font:700 18px var(--mono);letter-spacing:.14em}
+.presets{margin:12px 0 22px;gap:6px}.presets button{font:600 14px var(--mono);flex:1;padding:6px}
+.term{background:#102e27;color:#ecfff1;font:15px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border-radius:12px;margin:14px 0}
+#cmd:before,#sym-command:before{content:"$ ";color:var(--lime)}
+#cmd{margin-bottom:0;border-radius:12px 12px 0 0;color:var(--lime)}
+#ls{margin-top:0;border-radius:0 0 12px 12px;padding-top:0;font-size:13px}
+.cap{border-bottom:1px solid var(--stroke);padding:14px 0;font-size:14px}
+.cap span{flex:1;min-width:100px}.cap b{font-size:12px;padding:4px 9px;border-radius:8px}
+.yes{color:#006040}.no,.error{color:#963c26}.cap .yes{background:#dcf9e6}.cap .no{background:#fff0eb}
+.explain,.feedback,.refGrid>div{background:#eef6ef;border-radius:12px;font-size:14px;padding:16px;margin:16px 0}
+.symbolic,.refGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.symbolic select{font-size:14px;padding:8px 4px}
+#quiz{max-width:790px;margin:auto}.progress{background:#e8eee8;margin:16px 0 28px;border-radius:6px;overflow:hidden}.progress span{display:block;height:6px;background:var(--leaf);transition:width .25s}
+.scenario{font-size:clamp(21px,3vw,30px);margin-top:8px}.answers{display:grid;gap:9px;margin:20px 0}.answers button{text-align:left;padding:14px}
+.feedback p+p{margin-top:10px}.feedback h3{margin-top:0}
+.numTable{width:100%;border-collapse:collapse;font:15px var(--mono)}th,td{text-align:left;border-bottom:1px solid var(--stroke);padding:10px 5px}
+.refGrid b{font:700 24px var(--mono);color:var(--leaf)}
+.footer{padding:24px 0}.footer p+p{margin-top:8px}a{color:var(--leaf)}
+[hidden]{display:none!important}
+@media(max-width:980px){.split,#guide{grid-template-columns:1fr}main{max-width:740px}}
+@media(max-width:600px){
+header{padding:12px 0}.badge{font-size:10px}.brand{font-size:12px;gap:6px}.brand b{font-size:19px}
+.eyebrow{margin-top:20px}.intro{font-size:14px}.nav{gap:0;justify-content:space-between;margin:10px 0 14px}.nav button{font-size:14px;padding:10px 5px}
+.heroMode{padding:14px;gap:8px;margin:12px 0}.heroMode .mini{font-size:10px}.number{font-size:40px}.symbol{font-size:18px}
+.roleBox{grid-template-columns:1fr 1fr;gap:6px;padding:9px 0}.sum{grid-column:2}.bits{grid-column:1/-1;grid-row:2}
+.refGrid,.symbolic{grid-template-columns:1fr}.refGrid>div{margin:6px 0}.presets{display:grid;grid-template-columns:repeat(3,1fr)}
+.titleline h2{font-size:19px}.controls button{padding:8px 11px}.card{padding:15px}.note{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+</style></head>
+<body><main>
+<header><div class="brand"><i aria-hidden="true">&gt;_</i><b>NAVI</b> Linux Learning</div><div class="badge">● Offline</div></header>
+<div class="eyebrow">SYSTEM ADMINISTRATION &nbsp; / &nbsp; LINUX LAB</div>
+<h1>Linux <span>permissions</span></h1>
+<p class="intro">Who can read, write or execute? Explore permissions without touching real files.</p>
+<nav class="nav" aria-label="Sections"><button id="nav-lab" aria-pressed="true">Simulator</button><button id="nav-quiz" aria-pressed="false">8 challenges</button><button id="nav-guide" aria-pressed="false">Quick reference</button></nav>
+<section id="lab" class="section">
+<div class="split">
+<div class="card">
+<div class="titleline"><h2>Access mode</h2><div class="controls"><button id="type-file" aria-pressed="true">File</button><button id="type-dir" aria-pressed="false">Directory</button></div></div>
+<p class="note">Toggle each permission. Add the values in each row to get the three digits.</p>
+<div class="heroMode" aria-live="polite"><div><div class="mini"><span id="target"></span></div><div id="number" class="number">640</div></div><div id="symbol" class="symbol">-rw-r-----</div></div>
+<div class="mini">r · Read &nbsp; w · Write &nbsp; x · <span id="x-label"></span></div><div class="grid" id="bitGrid" role="group" aria-label="Permissions by category"></div>
+<div class="modeInput"><div><label for="numeric">Enter three digits (0–7)</label><input id="numeric" type="text" inputmode="numeric" maxlength="3" value="640" autocomplete="off"></div><button id="apply-mode" class="primary">Apply</button></div>
+<p id="numeric-error" class="error" role="status"></p>
+<div class="presets" aria-label="Examples"><button data-mode="600">600</button><button data-mode="640">640</button><button data-mode="644">644</button><button data-mode="700">700</button><button data-mode="750">750</button><button data-mode="755">755</button></div>
+<div id="cmd" class="term"></div>
+<div id="ls" class="term"></div>
+<p id="command-help" class="note"></p>
+</div>
+<div class="card">
+<h2>What does this mode allow?</h2>
+<p class="note">The system selects one category for the user requesting access; it does not add all three together.</p>
+<label for="who">View permissions for</label>
+<select id="who"><option value="0">Owner (u)</option><option value="1">Group (g)</option><option value="2">Others (o)</option></select>
+<div id="capabilities" class="capabilities" aria-live="polite"></div>
+<div id="dir-explain" class="explain"></div>
+<p class="legend">Teaching model: basic permissions only, excluding ACLs, special bits, privileged users, mounts and additional restrictions. Assumes access to parent directories. Grants no actual permissions.</p>
+<hr style="border:0;border-top:1px solid var(--stroke);margin:22px 0">
+<h2>Symbolic chmod</h2><p class="note">Try adding or removing a permission without replacing the rest.</p>
+<div class="symbolic">
+<div><label for="sym-who">Who</label><select id="sym-who"><option value="u">u · owner</option><option value="g">g · group</option><option value="o" selected>o · others</option></select></div>
+<div><label for="sym-op">Action</label><select id="sym-op"><option value="+">+ add</option><option value="-">− remove</option></select></div>
+<div><label for="sym-bit">Permission</label><select id="sym-bit"><option value="r">r · read</option><option value="w">w · write</option><option value="x">x · access</option></select></div>
+</div>
+<div id="sym-command" class="term">chmod o+r report.txt</div><p class="note" id="sym-help"></p>
+<div class="symbolicBtns"><button id="sym-apply" class="primary">Simulate change</button><button id="reset-lab">Reset</button></div>
+<p id="sym-result" role="status" class="explain">The result will appear here.</p>
+</div></div></section>
+<section id="quiz" class="section" hidden>
+<div class="card">
+<div class="challengeTop"><div class="mini" id="q-index">Challenge 1 / 8</div><div class="stats" id="score">0 correct</div></div>
+<div class="progress" role="progressbar" aria-label="Challenges answered" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progress"><span id="progress-bar" style="width:0%"></span></div>
+<p id="q-type" class="mini"></p><h2 id="q-stem" class="scenario" tabindex="-1"></h2>
+<div id="q-context" class="term"></div>
+<div id="options" class="answers" role="group" aria-label="Answers"></div>
+<div class="controls"><button id="check-answer" class="primary" disabled>Check my answer</button><button id="next-question" hidden>Next challenge →</button><button id="restart-quiz">Restart challenges</button></div>
+<div id="feedback" class="feedback" role="status" hidden></div></div>
+<p class="note">Think through your answer before checking it. You can return to the simulator or reference guide. This is practice, not an exam, and no data is saved.</p>
+</section>
+<section id="guide" class="section" hidden>
+<div class="card"><h2>The 4 + 2 + 1 rule</h2><div class="refGrid"><div><b>r · 4</b><p>Read: read file contents. For a directory, list entry names.</p></div><div><b>w · 2</b><p>Write: modify a file; for a directory, modify entries if you can also traverse it.</p></div><div><b>x · 1</b><p>Execute: attempt to run a file; for a directory, traverse it or look up a known name.</p></div></div>
+<p class="explain">Each digit is calculated independently. u: owner. g: group. o: others. The letter o is lowercase, not the number zero.</p>
+<table class="numTable"><thead><tr><th>Sum</th><th>Value</th><th>Permissions</th></tr></thead><tbody id="numTable"></tbody></table>
+</div>
+<div class="card"><h2>Core commands</h2><div class="term">chmod 640 report.txt</div><p><b>chmod</b> (change mode) changes permissions. <b>640</b> sets read+write for the owner, read for the group and no permissions for others. <b>report.txt</b> is the target file. It changes the basic mode, not the owner or group.</p><div class="term">chmod o+r report.txt</div><p><b>chmod</b> changes permissions; <b>o</b> selects others; <b>+</b> adds; <b>r</b> read; <b>report.txt</b> identifies the file. Other basic permissions are preserved.</p><div class="term">ls -l report.txt</div><p><b>ls</b> lists entries; <b>-l</b> shows details, including permissions; <b>report.txt</b> identifies the file. It does not change permissions. The first character shows the type (− regular file, d directory), followed by three permission triplets.</p><div class="term">chgrp support report.txt</div><p><b>chgrp</b> (change group) changes the owning group. <b>support</b> is an example group that must exist and <b>report.txt</b> is the example file. Authorization is required. This differs from chmod. Nothing is executed here.</p><p class="explain">The examples use sample data. Before changing permissions on real files, verify your location and objective.</p></div>
+</section>
+<footer class="footer"><p><b>NAVI Linux Learning · permissions lab</b> · It requests no files or data, connects to no service, makes no changes to your device and does not save answers when closed.</p><p>Technical reference: <a href="https://manpages.ubuntu.com/manpages/noble/man1/chmod.1.html" target="_blank" rel="noopener noreferrer">chmod manual (Ubuntu)</a> · <a href="https://www.gnu.org/software/coreutils/manual/coreutils.pdf#page=260" target="_blank" rel="noopener noreferrer">GNU Coreutils, numeric modes</a>. Only external reference links require internet access.</p></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const roles=["Owner","Group","Others"],letters=["r","w","x"],weights=[4,2,1];
+const state={mode:[6,4,0],type:"file",who:0};
+function parseMode(s){return /^[0-7]{3}$/.test(s)?[...s].map(Number):null}
+function bitsOf(n){return weights.map((v,i)=>n&v?letters[i]:"-").join("")}
+function formatMode(arr,type){return (type==="dir"?"d":"-")+arr.map(bitsOf).join("")}
+function changed(arr,role,op,bit){const copy=[...arr],i="ugo".indexOf(role),v=weights[letters.indexOf(bit)];if(i<0||!v||!["+","-"].includes(op))throw Error("invalid operation");copy[i]=op==="+"?copy[i]|v:copy[i]&~v;return copy}
+function capability(mode,type){const r=!!(mode&4),w=!!(mode&2),x=!!(mode&1);return type==="dir"?[["List entry names",r],["Traverse / look up a known name",x],["Create or remove entries (generally)",w&&x]]:[["Read contents",r],["Modify contents",w],["Execute permission (attempt execution)",x]]}
+function filename(){return state.type==="dir"?"deliveries":"report.txt"}
+function visualCommand(){return "chmod "+state.mode.join("")+" "+filename()}
+function numericExplanation(){return state.mode.map((n,i)=>roles[i].toLowerCase()+": "+n+" ("+bitsOf(n)+")").join(" · ")}
+function setMode(m){state.mode=[...m];$("numeric-error").textContent="";$("sym-result").textContent="The result will appear here.";render()}
+const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+function makeGrid(){
+ const grid=$("bitGrid");for(let i=0;i<3;i++){const box=make("div","roleBox"),lab=make("strong",null,roles[i]+" ("+"ugo"[i]+")"),sum=make("div","sum");sum.id="sum-"+i;const line=make("div","bits");
+ for(let j=0;j<3;j++){const b=make("button",null,letters[j]),small=make("small",null,String(weights[j]));b.id="bit-"+i+"-"+j;b.append(small);b.setAttribute("aria-label",roles[i]+": "+["read","write","execute or traverse"][j]);b.addEventListener("click",()=>{const a=[...state.mode];a[i]^=weights[j];setMode(a)});line.append(b)}
+ box.append(lab,sum,line);grid.append(box)}
+}
+function render(syncInput=true){
+ $("x-label").textContent=state.type==="dir"?"Traverse":"Execute"; $("target").textContent=filename();$("number").textContent=state.mode.join("");$("symbol").textContent=formatMode(state.mode,state.type);if(syncInput)$("numeric").value=state.mode.join("");
+ $("type-file").setAttribute("aria-pressed",String(state.type==="file"));$("type-dir").setAttribute("aria-pressed",String(state.type==="dir"));
+ for(let i=0;i<3;i++){$("sum-"+i).textContent=(weights.filter(w=>w&state.mode[i]).join("+")||"0")+" = "+state.mode[i];for(let j=0;j<3;j++)$("bit-"+i+"-"+j).setAttribute("aria-pressed",String(!!(state.mode[i]&weights[j])))}
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode.join("")))); $("cmd").textContent=visualCommand();$("ls").textContent="Simulated mode · "+formatMode(state.mode,state.type)+"  "+filename();
+ $("command-help").textContent="chmod (change mode) changes permissions. "+numericExplanation()+". "+filename()+" identifies the example item. Nothing is executed.";
+ const caps=$("capabilities");caps.replaceChildren();for(const [name,yes] of capability(state.mode[state.who],state.type)){const row=make("div","cap");row.append(make("span",null,name),make("b",yes?"yes":"no",yes?"Allowed":"Not allowed"));caps.append(row)}
+ $("dir-explain").textContent=state.type==="dir"?"In a directory, r lists names and x allows traversal. With x but no r, you can look up a known name if other permissions allow it. Creating or deleting entries normally requires both w and x. Reading a file also requires the file's own read permission.":"The x bit does not make an arbitrary file a valid program. Deleting a file normally depends on its parent directory's permissions, not the file's w bit.";
+ renderSymbolic();
+}
+function renderSymbolic(){const u=$("sym-who").value,op=$("sym-op").value,b=$("sym-bit").value;$("sym-command").textContent="chmod "+u+op+b+" "+filename();$("sym-help").textContent="chmod changes permissions; "+u+" selects "+roles["ugo".indexOf(u)].toLowerCase()+"; "+op+" "+(op==="+"?"adds":"removes")+" "+b+" ("+weights[letters.indexOf(b)]+"); "+filename()+" is the target item. Other bits stay unchanged."}
+function applyInput(){const val=parseMode($("numeric").value);if(!val){$("numeric-error").textContent="Enter exactly three digits from 0 to 7. The previous mode stays unchanged.";return}setMode(val)}
+function setType(t){state.type=t;$("sym-result").textContent="The result will appear here.";render(false)}
+makeGrid();$("type-file").onclick=()=>setType("file");$("type-dir").onclick=()=>setType("dir");$("who").onchange=()=>{state.who=Number($("who").value);render(false)};
+$("apply-mode").onclick=applyInput;$("numeric").onkeydown=e=>{if(e.key==="Enter")applyInput()};document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>setMode(parseMode(b.dataset.mode)));
+["sym-who","sym-op","sym-bit"].forEach(id=>$(id).onchange=renderSymbolic);
+$("sym-apply").onclick=()=>{const old=state.mode.join(""),u=$("sym-who").value,op=$("sym-op").value,b=$("sym-bit").value;setMode(changed(state.mode,u,op,b));$("sym-result").textContent="Last simulated change: "+old+" → "+state.mode.join("")+" · "+(old===state.mode.join("")?"The bit was already in the requested state.":"Only that bit was changed.")};
+$("reset-lab").onclick=()=>{state.type="file";state.who=0;$("who").value="0";$("sym-who").value="o";$("sym-op").value="+";$("sym-bit").value="r";$("sym-result").textContent="The result will appear here.";setMode([6,4,0])};
+for(let n=0;n<8;n++){const sum=weights.filter(v=>n&v).join(" + ")||"0";const row=make("tr");[sum,String(n),bitsOf(n)].forEach(s=>row.append(make("td",null,s)));$("numTable").append(row)}
+const questions=[
+{type:"Interpretation",stem:"What is this file's mode?",ctx:"-rw-r-----  report.txt",options:["640","644","660","604"],a:0,why:"rw- = 4+2=6; r-- = 4; --- = 0. The initial dash means regular file."},
+{type:"Prediction",stem:"Without changing any other permission, what happens when you add read permission for others to a file with mode 640?",ctx:"chmod o+r report.txt",options:["600","644","660","641"],a:1,why:"chmod changes permissions; o selects others (not zero); + adds; r grants read permission (4); report.txt is the file. 640 → 644."},
+{type:"Practical goal",stem:"The owner can read and write. Nobody else should have permissions. Which basic mode is needed?",ctx:"client_report.txt",options:["640","644","600","700"],a:2,why:"6=read(4)+write(2). Both zeros mean no permissions for group or others. chmod 600 client_report.txt would set those basic permissions; chmod changes the mode and the name identifies the file. Nothing is executed."},
+{type:"Directories",stem:"You have x on a directory, but not r. What might be possible?",ctx:"d--x------  deliveries",options:["I can list all names","The directory runs as a program","I cannot do anything under any circumstances","I can traverse it and look up a known name if other permissions allow it"],a:3,why:"For a directory, x allows traversal/lookups; r lists names. File and parent directory permissions also matter."},
+{type:"Prediction",stem:"What basic permissions remain after removing group write access?",ctx:"Initial mode 660\nchmod g-w report.txt",options:["640","600","644","460"],a:0,why:"chmod changes permissions; g means group; - removes; w is write (2); report.txt identifies the file. The second digit goes from 6 to 4; the rest stays unchanged."},
+{type:"Commands",stem:"You want to change the owning group rather than permissions. Which tool should you use?",ctx:"File: report.txt · target group: support",options:["chmod","chgrp","cat","pwd"],a:1,why:"chgrp (change group) changes the owning group. chgrp support report.txt specifies the existing target group followed by the file; authorization is required. chmod changes permissions; cat displays contents; pwd displays the current directory path."},
+{type:"Directory permissions",stem:"Which basic permissions does a group normally need to create or remove directory entries?",ctx:"Choose group permissions, assuming access to parent directories.",options:["Only r","Only w","w and x","Only x"],a:2,why:"w allows modifying directory entries and x allows traversal/lookups. Exceptions such as the sticky bit and other restrictions apply."},
+{type:"Cumulative review",stem:"Which command would display this file's permissions without changing them?",ctx:"report.txt",options:["chmod 644 report.txt","chgrp support report.txt","cat report.txt","ls -l report.txt"],a:3,why:"ls lists entries; -l uses long format; report.txt specifies the queried file. It does not change permissions. chmod changes permissions, chgrp changes group and cat reads contents rather than displaying the file mode."}
+];
+let quiz={i:0,choice:null,answered:false,score:0,finished:false};
+function showQuestion(){
+ const q=questions[quiz.i];$("q-index").textContent="Challenge "+(quiz.i+1)+" / "+questions.length;$("score").textContent=quiz.score+" correct";$("progress").setAttribute("aria-valuenow",String(quiz.i+(quiz.answered?1:0)));$("progress-bar").style.width=(quiz.i+(quiz.answered?1:0))/questions.length*100+"%";
+ $("q-type").textContent=q.type;$("q-stem").textContent=q.stem;$("q-context").textContent=q.ctx;$("q-context").hidden=false;$("options").hidden=false;$("options").replaceChildren();
+ q.options.forEach((s,i)=>{const b=make("button",quiz.choice===i?"selected":"",s);b.setAttribute("aria-pressed",String(quiz.choice===i));b.disabled=quiz.answered;b.onclick=()=>{if(quiz.answered)return;quiz.choice=i;[...$("options").children].forEach((el,j)=>{el.classList.toggle("selected",i===j);el.setAttribute("aria-pressed",String(i===j))});$("check-answer").disabled=false};$("options").append(b)});
+ $("check-answer").hidden=quiz.answered;$("check-answer").disabled=quiz.choice===null;$("next-question").hidden=!quiz.answered;$("next-question").textContent=quiz.i===questions.length-1?"View result":"Next challenge →";$("feedback").hidden=!quiz.answered;
+ if(quiz.answered){const good=quiz.choice===q.a;const h=make("h3",good?"yes":"no",good?"Correct!":"Let's review it.");$("feedback").replaceChildren(h,make("p",null,"Correct answer: "+q.options[q.a]),make("p",null,q.why))}
+}
+$("check-answer").onclick=()=>{if(quiz.choice===null||quiz.answered||quiz.finished)return;quiz.answered=true;if(quiz.choice===questions[quiz.i].a)quiz.score++;showQuestion();$("next-question").focus()};
+$("next-question").onclick=()=>{if(!quiz.answered||quiz.finished)return;if(quiz.i===questions.length-1){quiz.finished=true;$("q-type").textContent="Session complete";$("q-stem").textContent="Result: "+quiz.score+" out of "+questions.length;$("q-context").hidden=true;$("options").hidden=true;$("feedback").replaceChildren(make("h3",null,"Well done."),make("p",null,"If you missed a challenge, return to the simulator. Review the logic and try again."));$("next-question").hidden=true;$("q-stem").focus();return}quiz.i++;quiz.choice=null;quiz.answered=false;showQuestion();$("q-stem").focus()};
+$("restart-quiz").onclick=()=>{quiz={i:0,choice:null,answered:false,score:0,finished:false};showQuestion();$("q-stem").focus()};
+for(const tab of ["lab","quiz","guide"]){$("nav-"+tab).onclick=()=>{for(const t of ["lab","quiz","guide"]){$(t).hidden=t!==tab;$("nav-"+t).setAttribute("aria-pressed",String(t===tab))}}}
+render();showQuestion();
+</script>
+</body></html>
